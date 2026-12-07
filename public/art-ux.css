@@ -1,0 +1,108 @@
+.visual-candidates { margin-block: 0 16px; }
+.visual-candidate-heading { gap: 8px 14px; }
+.visual-gallery-actions, .visual-rail-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+.visual-gallery-actions .button, .visual-rail-controls .button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.visual-gallery-actions .visual-status { margin-inline-end: 4px; }
+.visual-redo-jump { color: var(--accent-text); }
+.visual-candidates:has(.visual-direction-card) ~ .visual-customization { margin-block-start: 18px; }
+.visual-candidate-heading, #visualBriefInput, #visualBriefStatus, #visualFeedbackStatus,
+#visualFeedbackPanel, #visualBoard { scroll-margin-block-start: 14px; }
+
+.visual-card .visual-preview-button {
+  position: absolute;
+  inset: 9px 9px auto auto;
+  min-height: 31px;
+  padding: 0 8px;
+  border-color: rgb(255 255 255 / 42%);
+  background: rgb(32 27 42 / 92%);
+  color: white;
+  font-size: 12px;
+}
+.visual-card .visual-preview-button:hover { background: #342944; }
+.visual-card-palette { display: flex; flex-wrap: wrap; gap: 4px; padding-block: 2px; }
+.visual-card-palette > span { flex: 0 0 23px; height: 9px; border: 1px solid rgb(45 28 64 / 16%); border-radius: 3px; }
+.visual-rail-controls { margin-top: 9px; }
+.visual-rail-position { color: #534862; font-size: 12px; line-height: 1.5; }
+.visual-rail-controls .visual-rail-position { flex: 1 0 auto; }
+
+.visual-image-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(1080px, calc(100% - 30px));
+  max-width: none;
+  max-height: calc(100% - 30px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #e5dfeb;
+  border-radius: 13px;
+  background: #fcfbfd;
+  color: #302840;
+  box-shadow: 0 15px 70px rgb(23 14 36 / 36%);
+}
+.visual-image-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.visual-image-viewer.is-comparing { width: min(1390px, calc(100% - 28px)); }
+.visual-image-viewer::backdrop { background: rgb(25 20 35 / 67%); }
+.visual-viewer-header, .visual-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 13px;
+}
+.visual-viewer-header { border-bottom: 1px solid var(--line); }
+.visual-viewer-header h2 { flex: 1 1 160px; min-width: 0; font-size: 17px; overflow-wrap: anywhere; }
+.visual-viewer-footer { border-top: 1px solid var(--line); justify-content: flex-start; }
+.visual-viewer-footer > :last-child { margin-inline-start: auto; }
+.visual-viewer-header .button, .visual-viewer-footer .button, .visual-viewer-image .button { min-height: 34px; padding: 0 10px; font-size: 12px; }
+.visual-viewer-content { display: grid; overflow: auto; min-height: 0; padding: 12px; }
+.visual-image-viewer.is-comparing .visual-viewer-content { grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); align-items: start; gap: 10px; }
+.visual-viewer-image { min-width: 0; margin: 0; }
+.visual-viewer-image .visual-card-image { max-height: 68dvh; border-radius: 7px; }
+.visual-image-viewer.is-comparing .visual-card-image { border-end-start-radius: 0; border-end-end-radius: 0; }
+.visual-viewer-image figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e6dfe9;
+  border-block-start: 0;
+  border-radius: 0 0 7px 7px;
+  background: #fff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .visual-candidate-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .visual-gallery-actions .visual-status { flex: 1 1 110px; }
+  #visualStylesCards:has(> :nth-child(2)) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc(100% - 31px);
+    align-items: stretch;
+    padding: 1px 1px 5px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: thin;
+  }
+  #visualStylesCards > .visual-direction-card { scroll-snap-align: start; }
+  .visual-rail-controls .button, .visual-viewer-header .button, .visual-viewer-footer .button, .visual-viewer-image .button { min-height: 42px; }
+  .visual-card .visual-preview-button { min-height: 35px; }
+  .visual-viewer-content { padding: 8px; }
+}

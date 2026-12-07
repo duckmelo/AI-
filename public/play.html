@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>试玩预览 · AI 游戏工作台</title>
+  <link rel="stylesheet" href="/play.css">
+  <script type="module" src="/play.js"></script>
+</head>
+<body>
+  <main class="play-shell" aria-label="游戏试玩">
+    <header class="play-header">
+      <div class="play-heading">
+        <h1 id="play-title">试玩预览</h1>
+        <p id="play-objective" hidden></p>
+      </div>
+      <button id="play-restart" type="button" disabled>重新开始</button>
+    </header>
+
+    <section class="play-board" aria-label="游戏画面">
+      <p id="play-notice" role="status">正在加载游戏场景…</p>
+      <canvas id="play-canvas" tabindex="0" aria-label="游戏场景" aria-describedby="play-objective play-guide" hidden></canvas>
+    </section>
+
+    <footer id="play-footer" class="play-footer" hidden>
+      <div class="play-readout">
+        <div class="play-status-line">
+          <p id="play-status" role="status"></p>
+          <span id="play-counter" hidden></span>
+          <span id="play-clock" hidden></span>
+        </div>
+        <p id="play-guide" class="play-guide"></p>
+        <progress id="play-interaction" aria-label="互动进度" max="1" value="0" hidden></progress>
+      </div>
+      <div class="touch-controls" aria-label="触屏控制">
+        <div class="touch-directions">
+          <button type="button" data-direction="up" class="is-up" aria-label="向上移动">↑</button>
+          <button type="button" data-direction="left" class="is-left" aria-label="向左移动">←</button>
+          <button type="button" data-direction="down" class="is-down" aria-label="向下移动">↓</button>
+          <button type="button" data-direction="right" class="is-right" aria-label="向右移动">→</button>
+        </div>
+        <button id="play-action" type="button" hidden>按住互动</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "generator": "Codex built-in ImageGen",
+  "images": [
+    {
+      "title": "夜场转播",
+      "file": "football-broadcast.png",
+      "generate": "Use case: stylized-concept. Original video game concept image for comparing visual directions in an AI game workbench, landscape 3:2. Show an original compact football stadium just after dusk, high diagonal match broadcast view angled toward goal, shooter just outside the clearly drawn penalty box, an opposing keeper and one defender visible, football following a thin, soft pale-gold curved trail toward goal. Warm-white stadium floodlights light dark emerald mown turf; subdued blue-violet crowd stands; distinguish two original plain football kits in cyan and warm coral. Contemporary sports broadcast visual language with a polished slightly stylized 3D game render, readable player silhouettes, realistic lighting and restrained color. Show the complete key geometry of the shot. No text, UI, logos, known teams or recognizable existing game assets. Single scene, original concept art, no border.",
+      "edit": "Edit the visible original landscape football concept image with one precise change. Remove the small soccer ball adjacent to the cyan shooter's kicking boot in the lower-left/center of the field. Reconstruct clean matching grass beneath it and keep the player's natural follow-through pose. THE ONLY soccer ball in the entire finished image must be the original airborne ball beside the goal; retain it and the existing single elegant thin gold path that leads to it. Preserve original composition, dusk stadium, players, pitch markings, lighting, kit colors, and all other details. No new objects, text, logos, or overlays."
+    },
+    {
+      "title": "图形化街区球场",
+      "file": "football-street.png",
+      "generate": "Use case: stylized-concept. Original landscape 3:2 concept image for comparing art directions of the same short arcade football match. Match-camera angle: high diagonal view toward goal. Place the shooter just outside the penalty box, a defender and goalkeeper readable, football traveling on a short bright curved trail toward the goal. Graphic street pitch at blue hour, strong cel shading and bold shadows, terracotta-violet neighborhood stands, blue-green turf set in a compact court, vivid amber vs ultramarine plain original kits, energetic geometric painted court accents at the perimeter, restrained luminance in the back so player silhouettes and white field lines stand out. Modern graphic arcade art direction with handcrafted shapes and sophisticated composition, clean readable 3D gameplay framing. No text, overlays, known teams, logos or existing game assets, no border."
+    },
+    {
+      "title": "清爽低多边形",
+      "file": "football-minimal.png",
+      "generate": "Use case: stylized-concept. Original video game look-development frame comparing a third art direction for a browser football game, landscape 3:2. One cohesive scene, tournament match viewed from a high diagonal broadcast game camera toward goal. A shooter just outside the clearly marked penalty area has kicked; one airborne football mid-flight, thin softly bright mint-white curved trace bends toward a goal with an alert goalkeeper and one defending player. Premium stylized low-poly 3D, clean athletic silhouettes and geometric material blocks, dry bright afternoon, soft sunshine, uncluttered compact open stands, fresh mint-green grass with broad mown bands, vivid blue home and orange away kit, soft off-white markings and warm-grey stadium seats. Like well-made painted miniature models with little surface noise, an original clean light atmosphere, distinctly different from photorealism or cel shading. Clear field geometry and ball. Original unbranded teams, no text, scoreboard, UI, sponsors, logos, or existing assets."
+    },
+    {
+      "title": "夜场转播 · 常规比赛视角",
+      "file": "football-night-match.png",
+      "reference": "football-broadcast.png",
+      "generate": "Use case: stylized-concept. Use the provided original image as a look-development reference for materials, lighting, colors and stadium design. Make a NEW original 3:2 landscape frame showing a standard everyday gameplay camera, not the dramatic shot. High oblique near-touchline sports broadcast viewpoint, wide enough to see a teal-clad ball carrier, a teal support runner, two coral defenders, penalty area, and goal in their spatial context; one single white football at the ball carrier's feet. Show off-the-ball movement, clean visible white field markings, readable shadows under athletes. Same compact twilight stadium, warm-white overhead lighting, muted blue-violet stands, deep emerald grass, cyan versus warm coral kits. Polished slightly stylized 3D game concept render, not a photograph, no special effect, no trail, no logos, no interface, no text. Preserve the visual vocabulary and materials of the reference; change camera and play moment completely."
+    },
+    {
+      "title": "夜场转播 · 弧线必杀跟拍",
+      "file": "football-night-shot.png",
+      "reference": "football-broadcast.png",
+      "generate": "Use case: stylized-concept. Create a NEW original 3:2 landscape storyboard frame for the SPECIAL SHOT camera of the same original dusk football game used in the attached style reference. Maintain its compact arena, earth-green grass, ordinary cyan and warm coral football kits, restrained blue-violet stands and warm stadium floodlights. NEW low diagonal tracking-camera viewpoint behind and to the side of the shooter, looking down the ball's arc toward the net. One single white ball mid-flight legibly in front of the goal, its thin restrained pale-gold short curved tail just behind it, not a full laser beam. Shooter completing follow-through in near-left, defender clearly identifiable off the bending ball path and keeper bracing at goal. Camera captures ball, keeper, goal with little obscuring blur. High-end slightly stylized 3D game look. No second ball, text, logo, branded UI, or existing game assets. Render one clean frame the artist can compare with normal play."
+    }
+  ]
+}

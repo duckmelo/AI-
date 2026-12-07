@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI 游戏工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/art-ux.css">
+  <link rel="stylesheet" href="/production-ux.css">
+  <link rel="stylesheet" href="/chat-attachments.css">
+  <link rel="stylesheet" href="/project-documents.css">
+  <link rel="stylesheet" href="/local-layout.css">
+  <link rel="stylesheet" href="/project-tasks.css">
+  <script src="/production.js" defer></script>
+  <script src="/art-styles.js" defer></script>
+  <script src="/chat-attachments.js" defer></script>
+  <script src="/stage-chat.js" defer></script>
+  <script src="/local-operations.js" defer></script>
+  <script src="/local-layout.js" defer></script>
+  <script src="/project-documents.js" defer></script>
+  <script src="/project-tasks.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-mark" viewBox="0 0 24 24"><path d="M12 2.5 21.5 8 12 13.5 2.5 8 12 2.5Z"/><path d="m2.5 12 9.5 5.5 9.5-5.5M2.5 16l9.5 5.5 9.5-5.5"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.66.23l3.3-3.3a4 4 0 0 0-5.66-5.66l-1.9 1.9m2.6 3.88a4 4 0 0 0-5.66-.23l-3.3 3.3a4 4 0 0 0 5.66 5.66l1.9-1.9"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.75 14 9.9l7.25 2.1L14 14.1l-2 7.15-2.1-7.15L2.75 12l7.15-2.1L12 2.75Z"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2l3.5 3V18H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="icon-draft" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="icon-api" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01m4 0h6m-6-10h6"/></symbol>
+    <symbol id="icon-assess" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2m6 2V2m-6 9 2 2 4-4m-6 8h6"/></symbol>
+    <symbol id="icon-plan" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="M7 10v5a2 2 0 0 0 2 2h5m0-10h6m-3-3v6"/></symbol>
+  </svg>
+
+  <section id="startup" class="startup" aria-label="加载工作台">
+    <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg></span>
+    <p>正在打开工作台</p>
+    <p id="startupError" class="error-text" role="alert" hidden></p>
+    <button id="retryStartup" type="button" class="button secondary" hidden>重新加载</button>
+  </section>
+
+  <section id="onboarding" class="onboarding" hidden>
+    <header class="onboarding-header">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg></span>
+        <span>AI 游戏工作台</span>
+      </div>
+    </header>
+    <main class="onboarding-main">
+      <div class="onboarding-copy">
+        <p class="section-label">工作台设置</p>
+        <h1>先连接一个 AI</h1>
+        <p class="onboarding-description">接入你想使用的 AI 模型或工具，然后新建项目，聊聊你想做的游戏。</p>
+        <button id="onboardingConnect" type="button" class="button primary onboarding-action">
+          <svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg>
+          连接 AI
+          <svg class="icon small" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+        </button>
+      </div>
+      <section class="provider-card" aria-labelledby="provider-heading">
+        <h2 id="provider-heading">选择接入方式</h2>
+        <button class="provider-option" type="button" data-connect-provider="deepseek">
+          <span class="provider-icon"><svg class="icon" aria-hidden="true"><use href="#icon-api"/></svg></span>
+          <span><strong>DeepSeek</strong><small>使用 API 密钥连接</small></span>
+          <span class="provider-type">API</span>
+        </button>
+        <button class="provider-option" type="button" data-connect-provider="codex">
+          <span class="provider-icon"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"/></svg></span>
+          <span><strong>Codex</strong><small>使用已登录的本机工具</small></span>
+          <span class="provider-type">CLI</span>
+        </button>
+        <p class="provider-note"><svg class="icon small" aria-hidden="true"><use href="#icon-link"/></svg> 进入工作台后随时可以添加连接。</p>
+      </section>
+    </main>
+  </section>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar" aria-label="项目导航">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg></span>
+        <span>AI 游戏工作台</span>
+      </div>
+      <div class="sidebar-projects">
+        <div class="sidebar-projects-header">
+          <h2>项目</h2>
+          <button id="newProject" type="button" class="icon-button add-project" aria-label="新建项目" title="新建项目"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+        </div>
+        <nav id="projectList" class="project-list" aria-label="项目列表"></nav>
+      </div>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="workspace-header">
+        <div class="project-path">
+          <span class="project-path-label">项目</span>
+          <svg class="icon small" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+          <span id="projectTitle">全部项目</span>
+          <span id="projectStatus" class="status-pill" hidden></span>
+        </div>
+        <div class="workspace-tools">
+          <button id="projectTasksOpen" type="button" class="button secondary project-tasks-open" aria-haspopup="dialog" aria-controls="projectTasksDialog" aria-label="项目任务" title="项目任务" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-plan"/></svg><span>任务</span><span id="projectTasksCount" class="project-tasks-count" hidden></span>
+          </button>
+          <button id="localLayoutOpen" type="button" class="button secondary local-layout-open" aria-haspopup="dialog" aria-controls="localLayoutDialog" aria-label="项目文件" title="项目文件" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-folder"/></svg><span>项目文件</span>
+          </button>
+          <button id="localOperationsOpen" type="button" class="button secondary local-operation-open" aria-haspopup="dialog" aria-controls="localOperationsDialog" aria-label="AI 本地操作" title="AI 本地操作" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-terminal"/></svg><span>AI 本地操作</span>
+          </button>
+          <button id="stageChatOpen" type="button" class="button secondary stage-chat-open" aria-controls="stageChatDock" aria-expanded="false" aria-label="AI 对话" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-message"/></svg><span>AI 对话</span>
+          </button>
+          <button id="projectOverviewOpen" type="button" class="button secondary project-overview-open" aria-haspopup="dialog" aria-controls="projectOverviewDialog" aria-label="项目总览" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-plan"/></svg><span>项目总览</span>
+          </button>
+          <button id="projectDocumentsOpen" type="button" class="button secondary project-documents-open" aria-haspopup="dialog" aria-controls="projectDocumentsDialog" aria-label="关键文档" title="关键文档" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-draft"/></svg><span>关键文档</span>
+          </button>
+          <button id="openVisualStyles" type="button" class="button secondary visual-styles-tool" aria-controls="visualStylesView" aria-expanded="false" aria-label="视觉方向" hidden>
+            <svg class="icon small" aria-hidden="true"><use href="#icon-spark"/></svg><span>视觉方向</span>
+          </button>
+          <button id="manageConnections" type="button" class="button secondary manage-connections" aria-label="AI 连接">
+            <svg class="icon small" aria-hidden="true"><use href="#icon-link"/></svg><span>AI 连接</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="emptyProject" class="empty-project" hidden>
+        <span class="intro-icon"><svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg></span>
+        <h1>新建一个游戏项目</h1>
+        <p>有一个画面、一个动作，或者一种感觉，就可以从那里聊起。</p>
+        <button id="emptyNewProject" type="button" class="button primary"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>新建项目</button>
+        <p id="projectError" class="error-text" role="alert" hidden></p>
+      </section>
+
+      <section id="projectArea" class="project-area" hidden>
+        <nav id="phaseNav" class="phase-nav" aria-label="切换项目阶段">
+          <button id="phaseConcept" type="button" data-phase="concept" aria-pressed="true">概念</button>
+          <button id="phaseGameplay" type="button" data-phase="gameplay" aria-pressed="false" title="确认概念后进入玩法" disabled>玩法</button>
+          <button id="phaseArt" type="button" data-phase="art" aria-pressed="false" title="确认玩法后进入美术" disabled>美术</button>
+          <button id="phaseType" type="button" data-phase="type" aria-pressed="false" title="确认美术后进入类型" disabled>类型</button>
+          <button id="phaseEngine" type="button" data-phase="engine" aria-pressed="false" title="确认类型后进入引擎" disabled>引擎</button>
+          <button id="phaseProduction" type="button" data-phase="build" aria-pressed="false" title="确认引擎后进入制作" disabled>制作</button>
+          <button id="phaseVersions" type="button" data-phase="versions" aria-pressed="false" title="完成首版构建后管理版本" disabled>版本</button>
+          <button id="phaseTests" type="button" data-phase="tests" aria-pressed="false" title="完成首版构建后测试" disabled>测试</button>
+          <button id="phaseIssues" type="button" data-phase="issues" aria-pressed="false" title="完成首版构建后修复问题" disabled>修复</button>
+        </nav>
+
+        <div class="phase-context">
+          <details id="phaseRole" class="phase-role" hidden>
+            <summary><span class="phase-role-summary"><span>当前协作角色</span><strong id="phaseRoleTitle"></strong></span></summary>
+            <div class="phase-role-details">
+              <p id="phaseRoleDescription" hidden></p>
+              <p id="phaseRoleRevision" class="phase-role-revision" hidden></p>
+            </div>
+          </details>
+          <details id="phaseHandoff" class="phase-handoff" hidden>
+            <summary><strong id="phaseHandoffTitle" aria-live="polite"></strong><span id="phaseHandoffGuidance"></span></summary>
+            <dl id="phaseHandoffEntries" class="draft-feedback-values"></dl>
+          </details>
+          <section id="workflowImpactBanner" class="workflow-impact" aria-label="阶段与版本影响" hidden>
+            <details id="workflowImpactDetails">
+              <summary><strong id="workflowImpactTitle"></strong><span id="workflowImpactHint"></span></summary>
+              <dl id="workflowImpactChanges" class="draft-feedback-values"></dl>
+            </details>
+            <div id="workflowImpactActions" class="workflow-impact-actions"></div>
+          </section>
+        </div>
+
+        <div id="phaseWorkspace" class="phase-workspace">
+        <section id="conversationArea" class="conversation-area" aria-label="项目设计对话">
+          <div class="flow" aria-label="当前阶段进度">
+            <div class="flow-heading">
+              <h1 id="flowTitle">聊概念</h1>
+              <div class="flow-tools">
+                <button id="planningTaskNew" type="button" class="button secondary planning-task-new" aria-haspopup="dialog" aria-controls="projectTasksDialog" hidden>
+                  <svg class="icon small" aria-hidden="true"><use href="#icon-plus"/></svg>新建策划任务
+                </button>
+                <button id="artBackToVisual" type="button" class="button secondary draft-toggle" aria-controls="visualStylesView" hidden>
+                  <svg class="icon small" aria-hidden="true"><use href="#icon-spark"/></svg>视觉方向
+                </button>
+                <button id="conceptToggle" type="button" class="button secondary draft-toggle" aria-controls="conceptPanel" aria-expanded="false" hidden>
+                  <svg class="icon small" aria-hidden="true"><use href="#icon-draft"/></svg><span id="draftToggleLabel">概念稿</span>
+                </button>
+              </div>
+            </div>
+            <ol id="progressSteps" class="progress-steps">
+              <li data-step="idea"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>说出点子</span></li>
+              <li data-step="experience"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>找到核心体验</span></li>
+              <li data-step="scope"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>确定首版范围</span></li>
+              <li data-step="review"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>确认概念</span></li>
+            </ol>
+            <ol id="gameplayProgressSteps" class="progress-steps" hidden>
+              <li data-step="loop"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>核心循环</span></li>
+              <li data-step="controls"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>玩家操作</span></li>
+              <li data-step="conditions"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>胜负条件</span></li>
+              <li data-step="review"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>确认玩法</span></li>
+            </ol>
+            <ol id="artProgressSteps" class="progress-steps" hidden>
+              <li data-step="style"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>美术风格</span></li>
+              <li data-step="scene"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>场景设计</span></li>
+              <li data-step="highlight"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>核心动作表现</span></li>
+              <li data-step="review"><span class="step-dot"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg></span><span>确认美术</span></li>
+            </ol>
+            <div id="gameplayFlow" class="gameplay-flow" aria-label="玩法速览" hidden></div>
+          </div>
+
+          <div class="project-content">
+            <section id="chatArea" class="chat" aria-label="项目对话">
+              <div id="conceptModeToolbar" class="concept-mode-toolbar" hidden>
+                <div class="concept-mode-toolbar-inner">
+                  <p class="concept-mode-context"><strong id="conceptModeLabel"></strong><span id="conceptModeHint"></span></p>
+                  <div class="concept-mode-switches" role="group" aria-label="切换概念对话角色">
+                    <button type="button" data-concept-switch="producer" aria-pressed="false">制作人评审</button>
+                    <button type="button" data-concept-switch="planner" aria-pressed="false">策划共创</button>
+                    <button type="button" data-concept-switch="explorer" aria-pressed="false">灵感发散</button>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-messages-shell">
+                <div id="chatMessages" class="chat-messages" role="log" aria-label="项目对话消息" aria-live="polite"></div>
+                <button id="chatLatest" class="button secondary chat-latest" type="button" hidden>最新消息<svg class="icon small" aria-hidden="true"><use href="#icon-chevron-down"/></svg></button>
+              </div>
+              <template id="chatEmpty">
+                <section id="conceptModePanel" class="concept-entry" aria-labelledby="conceptEntryTitle">
+                  <div class="concept-entry-heading">
+                    <h2 id="conceptEntryTitle">你想怎么开始？</h2>
+                    <p>带上现有构思、聊一个念头，或请 AI 给你几个起点。聊到一半也能切换角色。</p>
+                  </div>
+                  <div class="concept-mode-grid">
+                    <button type="button" class="concept-mode-card" data-concept-mode="producer">
+                      <span class="concept-mode-icon"><svg class="icon" aria-hidden="true"><use href="#icon-assess"/></svg></span>
+                      <strong>制作人评审</strong>
+                      <span class="concept-mode-use">我有构思，想听判断</span>
+                      <span class="concept-mode-result">查看同类玩法、公开数据和首版验证建议</span>
+                      <svg class="icon small concept-mode-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                    </button>
+                    <button type="button" class="concept-mode-card" data-concept-mode="planner">
+                      <span class="concept-mode-icon"><svg class="icon" aria-hidden="true"><use href="#icon-plan"/></svg></span>
+                      <strong>策划共创</strong>
+                      <span class="concept-mode-use">我有一个点子，想聊具体</span>
+                      <span class="concept-mode-result">梳理玩家动作、核心体验和首版范围</span>
+                      <svg class="icon small concept-mode-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                    </button>
+                    <button type="button" class="concept-mode-card" data-concept-mode="explorer">
+                      <span class="concept-mode-icon"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg></span>
+                      <strong>灵感发散</strong>
+                      <span class="concept-mode-use">我还没想好，想看看方向</span>
+                      <span class="concept-mode-result">从喜欢的体验出发，试几个原创游玩片段</span>
+                      <svg class="icon small concept-mode-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                    </button>
+                  </div>
+                </section>
+              </template>
+              <template id="conceptRoleEmpty">
+                <div class="chat-intro concept-role-intro">
+                  <h2></h2>
+                  <p></p>
+                  <div class="concept-explore-actions" hidden>
+                    <button id="conceptExploreChat" type="button" class="button primary" data-concept-kickoff="chat">先随便聊聊</button>
+                    <button id="conceptExploreStart" type="button" class="button secondary" data-concept-kickoff="ideas">直接给我几个方向 <svg class="icon small" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+                  </div>
+                  <div class="starter-prompts" aria-label="起步示例"></div>
+                </div>
+              </template>
+              <template id="gameplayChatEmpty">
+                <div class="chat-intro">
+                  <span class="intro-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg></span>
+                  <h2>玩家在这一局会做什么？</h2>
+                  <p>从已确认的概念出发，聊聊玩家的核心动作、操作和一局怎样结束。</p>
+                </div>
+              </template>
+              <template id="artChatEmpty">
+                <div class="chat-intro">
+                  <span class="intro-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg></span>
+                  <h2>你想让游戏呈现怎样的画面？</h2>
+                  <p>从已确认的玩法出发，聊聊美术风格、场景和核心动作的表现。</p>
+                </div>
+              </template>
+              <div class="composer-wrap">
+                <div id="conceptActionFeedback" class="concept-action-feedback" hidden>
+                  <p id="conceptActionStatus" role="status"></p>
+                  <div class="concept-action-buttons">
+                    <button type="button" data-concept-draft>查看概念稿</button>
+                    <button type="button" data-concept-undo>撤回应用</button>
+                  </div>
+                </div>
+                <div class="chat-feedback">
+                  <p id="chatError" class="error-text" role="alert" hidden></p>
+                  <button id="gameplayKickoffRetry" type="button" class="button secondary retry-kickoff" hidden>重试 AI 开场</button>
+                </div>
+                <form id="chatForm" class="composer">
+                  <div id="quickAnswerSelection" class="chat-quick-answer" hidden>
+                    <p id="quickAnswerStatus" class="chat-quick-answer-status" role="status">已选 <span id="quickAnswerLabel"></span></p>
+                    <button id="clearQuickAnswer" class="chat-quick-answer-clear" type="button">取消选择</button>
+                  </div>
+                  <div id="directionDiscussionSelection" class="chat-quick-answer direction-discussion-selection" hidden>
+                    <p id="directionDiscussionStatus" class="chat-quick-answer-status" role="status">讨论方向 <span id="directionDiscussionLabel"></span></p>
+                    <button id="clearDirectionDiscussion" class="chat-quick-answer-clear" type="button">取消讨论</button>
+                  </div>
+                  <ul id="chatAttachmentList" class="chat-attachment-list" aria-label="本轮图片" hidden></ul>
+                  <p id="chatAttachmentError" class="chat-attachment-error error-text" role="status" hidden></p>
+                  <input id="chatAttachmentInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                  <textarea id="chatInput" aria-label="描述游戏点子" rows="2" maxlength="6000" placeholder="说说你想做的游戏……" required></textarea>
+                  <div class="composer-bar">
+                    <div class="chat-composer-tools">
+                      <div class="assistant-picker">
+                        <svg class="icon small" aria-hidden="true"><use href="#icon-spark"/></svg>
+                        <select id="connectionSelect" aria-label="选择回答的 AI"></select>
+                        <svg class="icon small picker-chevron" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+                      </div>
+                      <button class="button secondary connection-model-shortcut" type="button" data-model-for="connectionSelect" aria-haspopup="dialog" aria-controls="connectionDialog" hidden>模型</button>
+                      <button id="chatAttachmentAdd" class="button secondary chat-attachment-add" type="button" aria-label="添加图片" title="添加图片或在输入框粘贴截图"><svg class="icon small" aria-hidden="true"><use href="#icon-plus"/></svg>图片</button>
+                    </div>
+                    <button id="sendMessage" type="submit" class="send-button" aria-label="发送消息" title="发送消息">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+                    </button>
+                  </div>
+                </form>
+                <p class="composer-hint">Enter 发送 · Shift + Enter 换行</p>
+              </div>
+            </section>
+
+            <aside id="conceptPanel" class="concept-panel" aria-labelledby="conceptHeading" hidden>
+              <div class="concept-heading">
+                <svg class="icon" aria-hidden="true"><use href="#icon-draft"/></svg><h2 id="conceptHeading">概念稿</h2>
+                <button id="closeDraft" class="button secondary draft-close" type="button" aria-label="收起当前稿件"><svg class="icon small" aria-hidden="true"><use href="#icon-x"/></svg><span>收起</span></button>
+              </div>
+              <div class="draft-checklist" aria-label="必填项进度">
+                <p id="draftChecklistSummary" class="draft-checklist-summary"></p>
+                <div id="draftChecklist" class="draft-checklist-fields"></div>
+              </div>
+              <form id="conceptForm" class="concept-form">
+                <div id="conceptDraftFields" class="draft-fields">
+                  <label for="conceptSummary">一句话概念</label>
+                  <textarea id="conceptSummary" rows="3" maxlength="600" placeholder="这个游戏是什么？" required></textarea>
+                  <label for="conceptMoment">想让玩家记住的瞬间</label>
+                  <textarea id="conceptMoment" rows="4" maxlength="600" placeholder="玩家会做什么，感受到什么？" required></textarea>
+                  <label for="conceptScope">首版范围</label>
+                  <textarea id="conceptScope" rows="4" maxlength="600" placeholder="第一版先做哪一段？" required></textarea>
+                  <label for="conceptValidation">首版验证 <span class="draft-field-optional">选填</span></label>
+                  <textarea id="conceptValidation" rows="3" maxlength="600" placeholder="第一版做好后，怎么判断核心体验成立？"></textarea>
+                  <label for="conceptConfirmed">已经确定</label>
+                  <textarea id="conceptConfirmed" rows="5" maxlength="4000" placeholder="每行一条"></textarea>
+                  <label for="conceptOpenQuestions">待决定</label>
+                  <textarea id="conceptOpenQuestions" rows="4" maxlength="4000" placeholder="每行一条"></textarea>
+                </div>
+                <div id="gameplayDraftFields" class="draft-fields" hidden>
+                  <label for="gameplayLoop">核心循环 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="gameplayLoop" rows="4" maxlength="1000" placeholder="玩家一轮轮重复做哪些事？" required disabled></textarea>
+                  <label for="gameplayControls">玩家操作 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="gameplayControls" rows="5" maxlength="1000" placeholder="玩家如何触发这些动作？" required disabled></textarea>
+                  <label for="gameplayWinCondition">胜利条件 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="gameplayWinCondition" rows="2" maxlength="1000" placeholder="怎样算完成一局？" required disabled></textarea>
+                  <label for="gameplayLoseCondition">失败条件 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="gameplayLoseCondition" rows="2" maxlength="1000" placeholder="什么时候会失败？也可以填写无失败条件。" required disabled></textarea>
+                  <label for="gameplayOpenQuestions">待核对事项 <span class="draft-field-optional">选填</span></label>
+                  <textarea id="gameplayOpenQuestions" rows="3" maxlength="4000" placeholder="每行一个还需要讨论的问题" disabled></textarea>
+                </div>
+                <div id="artDraftFields" class="draft-fields" hidden>
+                  <label for="artStyle">美术风格 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="artStyle" rows="4" maxlength="120" placeholder="画面整体应该是什么样子？" required disabled></textarea>
+                  <label for="artScene">场景设计 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="artScene" rows="5" maxlength="1000" placeholder="场景的空间、光线与主要视觉元素如何安排？" required disabled></textarea>
+                  <label for="artHighlight">核心动作表现 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <textarea id="artHighlight" rows="5" maxlength="1000" placeholder="用镜头、动画或特效怎样表现关键动作？" required disabled></textarea>
+                  <label for="artPalette">色板 <span class="draft-field-dirty" hidden>未保存</span></label>
+                  <p id="artPaletteHint" class="inline-status">填写 3 到 7 个 #RRGGBB 色值，以逗号或换行分隔。</p>
+                  <textarea id="artPalette" rows="2" maxlength="420" placeholder="#17212B, #FFC878, #7FC5BE" aria-describedby="artPaletteHint" required disabled></textarea>
+                  <label for="artNotes">制作备注 <span class="draft-field-optional">选填</span></label>
+                  <textarea id="artNotes" rows="3" maxlength="1000" placeholder="还需要保留的视觉规范或素材约定" disabled></textarea>
+                  <label for="artOpenQuestions">待核对事项 <span class="draft-field-optional">选填</span></label>
+                  <textarea id="artOpenQuestions" rows="3" maxlength="4000" placeholder="每行一个还需要讨论的问题" disabled></textarea>
+                </div>
+                <div class="draft-review">
+                  <p id="conceptStatus" class="inline-status" role="status" hidden></p>
+                  <p id="conceptOpenQuestionsHint" class="inline-status" hidden></p>
+                  <p id="conceptDraftSaveState" class="draft-save-state" role="status" hidden></p>
+                  <details id="draftFeedbackCard" class="draft-feedback-card" hidden>
+                    <summary id="draftFeedbackTitle" aria-live="polite"></summary>
+                    <p id="draftFeedbackGuidance"></p>
+                    <dl id="draftFeedbackEntries" class="draft-feedback-values"></dl>
+                  </details>
+                  <div class="draft-actions">
+                    <button id="saveConceptDraft" type="button" class="button secondary" hidden disabled>保存并核对</button>
+                    <button id="confirmConcept" type="submit" class="button primary concept-confirm"><span id="confirmConceptLabel">确认概念，进入玩法</span><svg class="icon small" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+                  </div>
+                </div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <section id="productionArea" class="production-area" aria-labelledby="productionPhaseTitle" hidden>
+          <div class="production-shell">
+            <header class="production-heading">
+              <h1 id="productionPhaseTitle">制作</h1>
+              <div class="production-toolbar">
+                <div id="productionConnectionPicker" class="assistant-picker production-picker" hidden>
+                  <svg class="icon small" aria-hidden="true"><use href="#icon-spark"/></svg>
+                  <select id="productionConnectionSelect" aria-label="选择协助制作的 AI"></select>
+                  <svg class="icon small picker-chevron" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+                </div>
+                <button class="button secondary connection-model-shortcut" type="button" data-model-for="productionConnectionSelect" aria-haspopup="dialog" aria-controls="connectionDialog" hidden>模型</button>
+                <div id="productionActions" class="production-actions"></div>
+              </div>
+            </header>
+            <p id="productionStatus" class="production-status" role="status" aria-live="polite" hidden></p>
+            <div id="productionFields" class="production-fields"></div>
+            <iframe id="productionPreview" class="production-preview" title="游戏试玩" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+            <div id="productionDetails" class="production-details"></div>
+          </div>
+        </section>
+
+        <section id="visualStylesView" class="visual-workspace" aria-labelledby="visual-styles-title" hidden>
+          <div class="visual-shell">
+            <header class="visual-header">
+              <div class="visual-heading">
+                <h1 id="visual-styles-title">视觉方向</h1>
+                <p id="visualStylesProject" class="visual-project-name"></p>
+              </div>
+              <div id="visualViewActions" class="visual-actions" aria-label="美术阶段操作">
+                <button id="visualBack" type="button" class="button secondary" hidden>返回当前阶段</button>
+                <button id="visualDiscuss" type="button" class="button secondary" hidden><svg class="icon small" aria-hidden="true"><use href="#icon-message"/></svg>讨论细节</button>
+                <button id="visualReview" type="button" class="button secondary" hidden><svg class="icon small" aria-hidden="true"><use href="#icon-draft"/></svg>核对美术稿</button>
+              </div>
+            </header>
+            <p id="visualBrief" class="visual-brief" hidden></p>
+
+            <div id="visualCustomization" class="visual-customization" hidden>
+              <form id="visualBriefForm" class="visual-customize-brief" aria-labelledby="visual-brief-label" novalidate>
+                <div class="visual-composer-heading">
+                  <h2 class="visual-edit-heading"><label id="visual-brief-label" for="visualBriefInput">生成整组风格</label></h2>
+                  <p id="visualImageProvider" class="visual-image-provider" aria-live="polite" hidden></p>
+                </div>
+                <p id="visualBriefHint" class="visual-edit-hint">写下想要的风格，AI 会结合参考图生成三个可比较的方向。</p>
+                <textarea id="visualBriefInput" rows="2" maxlength="2000" aria-describedby="visualBriefHint" placeholder="例如：画面偏街机喜剧，球员动作夸张，必杀射门像一记漫画重击。"></textarea>
+                <div class="visual-generation-actions">
+                  <p id="visualBriefStatus" class="visual-edit-status" role="status" aria-live="polite" hidden></p>
+                  <div class="visual-actions">
+                    <button id="visualConnectImage" type="button" class="button secondary" hidden>连接出图工具</button>
+                    <button id="visualRegenerate" type="submit" class="button primary">按描述生成 3 个方向</button>
+                  </div>
+                </div>
+              </form>
+              <section class="visual-customize-references" aria-labelledby="visual-upload-heading">
+                <h2 id="visual-upload-heading" class="visual-edit-heading">参考图</h2>
+                <p class="visual-edit-hint">可用于整组生成和单张调整。</p>
+                <div id="visualDropZone" class="visual-dropzone" tabindex="0" role="group" aria-labelledby="visual-upload-heading" aria-describedby="visualUploadHint visualUploadLimits">
+                  <input id="visualReferenceInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+                  <button id="visualReferenceUpload" class="button secondary" type="button">
+                    <svg class="icon small" aria-hidden="true"><use href="#icon-plus"/></svg>添加参考图
+                  </button>
+                  <span id="visualUploadHint" class="visual-upload-hint">也可拖入图片或粘贴截图 <kbd>Ctrl/⌘ + V</kbd></span>
+                </div>
+                <p id="visualUploadLimits" class="visual-upload-hint">最多 4 张 PNG、JPG 或 WebP，单张 10 MB。</p>
+                <p id="visualUploadStatus" class="visual-edit-status" role="status" aria-live="polite" hidden></p>
+                <div id="visualUserReferences" class="visual-user-references" aria-label="已上传的参考图"></div>
+              </section>
+            </div>
+
+            <section class="visual-candidates" aria-labelledby="visual-candidates-title">
+              <header class="visual-candidate-heading">
+                <h2 id="visual-candidates-title">候选方向</h2>
+                <p id="visualStylesStatus" class="visual-status" role="status" aria-live="polite"></p>
+              </header>
+              <p id="visualStylesError" class="error-text" role="alert" hidden></p>
+              <div id="visualStylesCards" class="visual-grid" aria-label="比较视觉方向"></div>
+            </section>
+            <form id="visualFeedbackForm" class="visual-feedback-form" aria-labelledby="visual-feedback-label" novalidate>
+              <section id="visualFeedbackPanel" class="visual-direction-feedback" aria-labelledby="visual-feedback-label" hidden>
+                <h2 class="visual-edit-heading"><label id="visual-feedback-label" for="visualFeedbackInput">调整选中方向</label></h2>
+                <p id="visualFeedbackHint" class="visual-edit-hint">根据这张图、你的描述和参考图生成一张调整版。</p>
+                <textarea id="visualFeedbackInput" rows="2" maxlength="1800" aria-describedby="visualFeedbackHint" placeholder="例如：保留构图和配色，把球员动作做得更夸张，让守门员的反应更滑稽。" required></textarea>
+                <div class="visual-generation-actions">
+                  <p id="visualFeedbackStatus" class="visual-edit-status" role="status" aria-live="polite" hidden></p>
+                  <div class="visual-actions">
+                    <button id="visualRefine" class="button primary" type="submit" disabled>按描述重出这张</button>
+                  </div>
+                </div>
+              </section>
+            </form>
+            <div class="visual-commit">
+              <p id="visualApplyNotice" class="visual-apply-notice" role="status" hidden></p>
+              <button id="visualApply" type="button" class="button secondary" hidden>采用此方向</button>
+            </div>
+            <section id="visualBoard" class="visual-board" aria-label="选中方向的画面与规范" hidden></section>
+
+            <section id="visualReferenceSection" class="visual-reference-section" aria-labelledby="visual-reference-title" hidden>
+              <h2 id="visual-reference-title">行业参考</h2>
+              <div id="visualReferenceCards" class="visual-reference-grid"></div>
+            </section>
+          </div>
+        </section>
+        <aside id="stageChatDock" class="stage-chat-dock" aria-labelledby="stageChatTitle" hidden>
+          <header class="stage-chat-header">
+            <span class="stage-chat-mark"><svg class="icon" aria-hidden="true"><use href="#icon-message"/></svg></span>
+            <div><h2 id="stageChatTitle">AI 对话</h2><p id="stageChatContext"></p></div>
+            <button id="stageChatClose" type="button" class="icon-button" aria-label="收起 AI 对话" title="收起 AI 对话"><svg class="icon small" aria-hidden="true"><use href="#icon-x"/></svg></button>
+          </header>
+          <div id="stageChatLog" class="stage-chat-log" role="log" aria-label="阶段对话" aria-live="polite"></div>
+          <form id="stageChatForm" class="stage-chat-form">
+            <p id="stageChatError" class="error-text" role="alert" hidden></p>
+            <div id="stageChatChoice" class="stage-chat-choice" hidden>
+              <p id="stageChatChoiceLabel" role="status"></p><button id="stageChatClearChoice" class="icon-button" type="button" aria-label="取消选择">✕</button>
+            </div>
+            <ul id="stageChatAttachmentList" class="chat-attachment-list" aria-label="本轮图片" hidden></ul>
+            <p id="stageChatAttachmentError" class="chat-attachment-error error-text" role="status" hidden></p>
+            <input id="stageChatAttachmentInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <textarea id="stageChatInput" rows="3" maxlength="6000" aria-label="输入阶段问题"></textarea>
+            <div class="stage-chat-form-actions">
+              <div class="chat-composer-tools">
+                <label class="assistant-picker stage-chat-picker">
+                  <svg class="icon small" aria-hidden="true"><use href="#icon-spark"/></svg>
+                  <select id="stageChatConnection" aria-label="选择该阶段的 AI"></select>
+                  <svg class="icon small picker-chevron" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+                </label>
+                <button class="button secondary connection-model-shortcut" type="button" data-model-for="stageChatConnection" aria-haspopup="dialog" aria-controls="connectionDialog" hidden>模型</button>
+                <button id="stageChatAttachmentAdd" class="button secondary chat-attachment-add" type="button" aria-label="添加图片" title="添加图片或在输入框粘贴截图"><svg class="icon small" aria-hidden="true"><use href="#icon-plus"/></svg>图片</button>
+              </div>
+              <button id="stageChatSend" class="send-button" type="submit" aria-label="发送阶段消息" title="发送">
+                <svg class="icon small" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+              </button>
+            </div>
+          </form>
+        </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="localLayoutDialog" class="local-layout-dialog" aria-labelledby="localLayoutTitle"></dialog>
+  <dialog id="projectTasksDialog" class="project-tasks-dialog" aria-labelledby="projectTasksTitle"></dialog>
+
+  <dialog id="localOperationsDialog" class="project-overview-dialog local-operations-dialog" aria-labelledby="localOperationsTitle">
+    <div class="project-overview-header">
+      <div><h2 id="localOperationsTitle">AI 本地操作</h2><p id="localOperationProject"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="关闭本地操作"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+    </div>
+    <div class="project-overview-body local-operations-body">
+      <div class="local-operation-scope">
+        <label for="localOperationWorkspace">项目工作区</label>
+        <div><input id="localOperationWorkspace" type="text" readonly><button type="button" class="button secondary" id="localOperationCopy">复制路径</button></div>
+      </div>
+      <form id="localOperationForm" class="local-operation-form">
+        <div id="localOperationTaskContext" class="local-operation-task-context" hidden>
+          <p id="localOperationTaskCaption"></p>
+          <div class="local-operation-toolbar">
+            <button type="button" id="localOperationLinkTask" class="button secondary" hidden>补交执行结果</button>
+            <button type="button" id="localOperationReturnTask" class="button secondary">返回任务</button>
+          </div>
+        </div>
+        <label id="localOperationTaskFileField" class="local-operation-task-file" hidden>已有文件的相对路径（可选）
+          <input id="localOperationTaskFile" type="text" maxlength="140" placeholder="例如 src/game.js">
+          <small>生成方案时会把填写路径所对应的文件内容交给当前 AI。</small>
+        </label>
+        <div id="localOperationFileContext" class="local-operation-file-context" hidden>
+          <p>生成方案时交给 AI 的文件<br><strong id="localOperationFileContextPath"></strong></p>
+          <button type="button" id="localOperationClearFileContext" class="button secondary">移除文件</button>
+        </div>
+        <label for="localOperationRequest">希望 AI 做什么？</label>
+        <textarea id="localOperationRequest" rows="3" maxlength="6000" placeholder="例如，写一个独立计分组件，并检查 JavaScript 语法。" required></textarea>
+        <div class="local-operation-toolbar"><p id="localOperationStatus" role="status"></p><button id="localOperationGenerate" class="button secondary" type="submit">生成操作方案</button></div>
+      </form>
+      <p id="localOperationError" class="error-text" role="alert" hidden></p>
+      <section id="localOperationPlan" class="local-operation-plan" aria-labelledby="localOperationPlanTitle" hidden>
+        <h3 id="localOperationPlanTitle">待核对的操作</h3>
+        <div id="localOperationPlanBody"></div>
+        <div class="local-operation-toolbar">
+          <button type="button" id="localOperationDiscard" class="button secondary">放弃方案</button>
+          <button type="button" id="localOperationApprove" class="button primary">批准并执行</button>
+        </div>
+      </section>
+      <section id="localOperationRun" class="local-operation-run" aria-labelledby="localOperationRunTitle" hidden>
+        <h3 id="localOperationRunTitle">执行结果</h3><div id="localOperationRunBody"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="projectDocumentsDialog" class="project-documents-dialog" aria-labelledby="projectDocumentsTitle">
+    <header class="project-documents-header">
+      <div><h2 id="projectDocumentsTitle">项目关键文档</h2><p id="projectDocumentsProject"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="关闭关键文档"><svg class="icon small" aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+    </header>
+    <div id="projectDocumentsTabs" class="project-documents-tabs" role="tablist" aria-label="项目文档">
+      <button id="projectDocumentsDesignTab" type="button" role="tab" data-document-kind="design" aria-controls="projectDocumentsBody"><strong>GDD</strong> 游戏设计</button>
+      <button id="projectDocumentsArtTab" type="button" role="tab" data-document-kind="art" aria-controls="projectDocumentsBody" tabindex="-1"><strong>Art</strong> 美术设计</button>
+      <button id="projectDocumentsTechnicalTab" type="button" role="tab" data-document-kind="technical" aria-controls="projectDocumentsBody" tabindex="-1"><strong>TDD</strong> 技术设计</button>
+    </div>
+    <p id="projectDocumentsStatus" class="project-documents-status" role="status" hidden></p>
+    <div id="projectDocumentsErrorBar" class="project-documents-error" hidden>
+      <p id="projectDocumentsError" role="alert"></p>
+      <button id="projectDocumentsReload" type="button" class="button secondary">刷新文档</button>
+    </div>
+    <div id="projectDocumentsBody" class="project-documents-body" role="tabpanel" aria-labelledby="projectDocumentsDesignTab" hidden>
+      <aside class="project-documents-sidebar" aria-label="文档导航和历史">
+        <nav id="projectDocumentsOutline" class="project-documents-outline" aria-label="文档目录"></nav>
+        <details id="projectDocumentsHistory" class="project-documents-history">
+          <summary>版本记录</summary>
+          <div id="projectDocumentsHistoryList"></div>
+        </details>
+      </aside>
+      <div id="projectDocumentsReader" class="project-documents-reader">
+        <header class="project-documents-document-header">
+          <div class="project-documents-metadata"><span id="projectDocumentsBadge" class="project-documents-badge"></span><span id="projectDocumentsRevision"></span></div>
+          <h3 id="projectDocumentsName"></h3>
+          <p id="projectDocumentsDescription"></p>
+          <p id="projectDocumentsPhase" class="project-documents-phase"></p>
+        </header>
+        <div id="projectDocumentsReadiness" class="project-documents-readiness"></div>
+        <div id="projectDocumentsSections" class="project-documents-sections"></div>
+      </div>
+    </div>
+    <footer id="projectDocumentsFooter" class="project-documents-footer" hidden>
+      <button id="projectDocumentsNewTask" type="button" class="button secondary" aria-haspopup="dialog" aria-controls="projectTasksDialog">新建策划任务</button>
+      <button id="projectDocumentsSuggest" type="button" class="button secondary">让 AI 整理补充</button>
+      <button id="projectDocumentsSave" type="button" class="button secondary">保存补充</button>
+      <button id="projectDocumentsConfirm" type="button" class="button primary">确认当前版本</button>
+      <a id="projectDocumentsDownload" class="button secondary project-documents-download" download>下载 Markdown</a>
+    </footer>
+  </dialog>
+
+  <dialog id="projectOverviewDialog" class="project-overview-dialog" aria-labelledby="projectOverviewTitle">
+    <div class="project-overview-header">
+      <div><h2 id="projectOverviewTitle">项目总览</h2><p id="projectOverviewName"></p></div>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="关闭项目总览"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+    </div>
+    <div class="project-overview-body">
+      <div class="project-overview-next">
+        <div>
+          <p id="projectOverviewProgress" class="project-overview-progress"></p>
+          <p id="projectOverviewNextText" class="project-overview-next-text"></p>
+        </div>
+        <button id="projectOverviewNext" class="button primary" type="button"><span></span><svg class="icon small" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+      </div>
+      <div id="projectOverviewExisting" class="project-overview-next project-overview-existing" hidden>
+        <div><p class="project-overview-progress">已有版本的验收</p><p id="projectOverviewExistingText" class="project-overview-next-text"></p></div>
+        <button id="projectOverviewExistingAction" class="button secondary" type="button"></button>
+      </div>
+      <div id="projectOverviewTasks" class="project-overview-next project-overview-tasks" hidden>
+        <div><p id="projectOverviewTasksText" class="project-overview-progress"></p><p class="project-overview-next-text">查看每个点子的交接记录与执行结果。</p></div>
+        <button id="projectOverviewTasksAction" class="button secondary" type="button">打开项目任务</button>
+      </div>
+      <div id="projectOverviewStages" class="project-overview-stages"></div>
+    </div>
+  </dialog>
+
+  <dialog id="connectionDialog" class="connection-dialog" aria-labelledby="connection-title">
+    <header class="dialog-header">
+      <div class="dialog-title">
+        <span class="provider-icon"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg></span>
+        <h2 id="connection-title">AI 连接</h2>
+      </div>
+      <button id="closeConnections" type="button" class="icon-button" aria-label="关闭" title="关闭"><svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg></button>
+    </header>
+    <div id="connectionList" class="connection-list" aria-label="已连接的 AI"></div>
+    <p id="connectionModelNotice" class="connection-model-notice" role="status" hidden></p>
+    <form id="connectionModelForm" class="connection-form connection-model-form" aria-labelledby="connectionModelTitle" hidden>
+      <header class="connection-model-heading">
+        <h3 id="connectionModelTitle">更换模型</h3>
+        <button id="connectionModelRefresh" type="button" class="button secondary">刷新模型列表</button>
+      </header>
+      <p id="connectionModelCatalogStatus" class="field-hint" role="status" hidden></p>
+      <p class="field-hint">选择保存在这条连接中，从下一次请求开始生效。</p>
+      <div id="connectionModelOptions" class="form-field" hidden>
+        <label for="connectionModelChoice">可用模型</label>
+        <select id="connectionModelChoice" aria-describedby="connectionModelDescription"></select>
+        <p id="connectionModelDescription" class="field-hint" hidden></p>
+      </div>
+      <div id="connectionModelCustomField" class="form-field" hidden>
+        <label for="connectionModelCustomId">模型 ID</label>
+        <input id="connectionModelCustomId" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="填写提供方给出的模型 ID">
+      </div>
+      <p id="connectionModelError" class="error-text" role="alert" hidden></p>
+      <div class="connection-model-actions">
+        <button id="connectionModelCancel" type="button" class="button secondary">取消</button>
+        <button id="connectionModelSave" type="submit" class="button primary">保存模型</button>
+      </div>
+    </form>
+    <form id="connectionForm" class="connection-form">
+      <label for="connectionType">接入方式</label>
+      <select id="connectionType">
+        <option value="deepseek">DeepSeek API</option>
+        <option value="codex">Codex CLI</option>
+        <option value="openai-image">OpenAI 图像 API（可选）</option>
+      </select>
+      <p id="connectionHint" class="field-hint">使用 DeepSeek API 密钥连接。</p>
+      <label for="connectionName">显示名称 <span>可选</span></label>
+      <input id="connectionName" type="text" placeholder="例如 DeepSeek" maxlength="60" autocomplete="off">
+      <div id="connectionKeyField" class="form-field">
+        <label for="connectionKey">API 密钥</label>
+        <input id="connectionKey" type="password" placeholder="输入 API 密钥" autocomplete="off" spellcheck="false" maxlength="500">
+      </div>
+      <div id="connectionModelField" class="form-field">
+        <label for="connectionModel">模型 <span>可选</span></label>
+        <input id="connectionModel" type="text" placeholder="deepseek-flash" maxlength="100" autocomplete="off" spellcheck="false">
+      </div>
+      <p id="connectionError" class="error-text" role="alert" hidden></p>
+      <button id="connectionSubmit" type="submit" class="button primary"><svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg><span id="connectionSubmitLabel">验证并连接</span></button>
+    </form>
+  </dialog>
+</body>
+</html>

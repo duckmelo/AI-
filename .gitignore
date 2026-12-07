@@ -1,0 +1,26 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Workbench state when the data directory points into the checkout
+/workspace.json
+/workspace-*.tmp
+/visual-styles/
+/build-art-references/
+/visual-inputs/
+/chat-attachments/
+/local-workspaces/
+/local-operation-records/
+/project-documents/
+/.workbench-data/
+
+# Local workflow captures and generated files
+/工作台流程截图/
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

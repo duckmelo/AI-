@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  --paper: #f5ecd4;
+  --vermilion: #d94334;
+  --gold: #e0a52d;
+  --ink: #263257;
+  --cobalt: #2f52c8;
+  --mint: #8eceb0;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 300px; color: var(--ink); background: #faf5e8; }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #163caa; outline-offset: 3px; }
+.scratch-app { width: min(100%, 1360px); margin: auto; padding: clamp(9px, 1.2vw, 18px); }
+.scratch-header { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 8px; }
+.scratch-brand { min-width: 0; }
+.scratch-version { margin: 0 0 2px; font-size: 11px; font-weight: 750; letter-spacing: .07em; color: #5d6170; }
+.scratch-brand h1 { margin: 0; font-size: clamp(18px, 2.6vw, 33px); line-height: 1.1; letter-spacing: -.035em; }
+.scratch-scoreboard { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 7px; margin-left: auto; }
+.scratch-scoreboard > div { display: flex; align-items: baseline; white-space: nowrap; gap: 6px; padding: 4px 8px; border-radius: 5px; background: var(--paper); border: 1px solid #e7d8bd; }
+.scratch-scoreboard span { color: #4a4f60; font-size: 11px; }
+.scratch-scoreboard strong { font-variant-numeric: tabular-nums; font-size: clamp(12px, 1.6vw, 17px); }
+.scratch-restart, .scratch-next, .scratch-dialog button { padding: 7px 10px; border-radius: 6px; border: 1px solid var(--ink); background: var(--paper); font-weight: 750; font-size: 12px; }
+.scratch-restart { white-space: nowrap; }
+.scratch-restart:hover:not(:disabled) { background: #eee2c5; }
+
+.scratch-scene { position: relative; isolation: isolate; aspect-ratio: 16 / 9; overflow: hidden; width: 100%; container-type: inline-size; border: 1px solid #c9a783; border-radius: 10px; background: radial-gradient(ellipse at 51% 14%, #fff1d4 0%, #f5dcc0 52%, #eac3a4 100%); }
+.scratch-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: 1; pointer-events: none; }
+.scratch-art-foreground { z-index: 4; clip-path: polygon(49% 68%, 53% 66%, 63% 64%, 63.4% 62.2%, 67% 58%, 73% 55.4%, 78% 54.5%, 83% 56%, 88% 61%, 94% 72%, 100% 100%, 69% 100%, 66% 91%, 65% 82%, 67% 75%, 63% 73%, 54% 73.5%, 49% 72%); }
+.scratch-scene::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .18; background: repeating-linear-gradient(17deg, transparent 0 2px, #906540 3px, transparent 4px 7px), repeating-linear-gradient(127deg, transparent 0 4px, #9a6042 5px, transparent 6px 9px); }
+.scratch-scene.has-art::before { display: none; }
+.scratch-table-seam { position: absolute; left: 0; right: 0; bottom: 0; height: 6%; opacity: .85; background: var(--ink); box-shadow: 0 -0.8cqw 2.5cqw #654c49; }
+.scratch-prop { position: absolute; pointer-events: none; }
+.has-art .scratch-prop, .has-art .scratch-table-seam { display: none; }
+.scratch-spares { top: -4%; left: 1%; width: 28%; height: 30%; transform: rotate(9deg); }
+.scratch-spares > i { position: absolute; inset: 0; background: var(--paper); color: var(--cobalt); border: 0.6cqw solid currentColor; outline: .5cqw solid var(--paper); box-shadow: .5cqw .9cqw 0 var(--vermilion), 1.4cqw 1.7cqw 0 #30274c7f; }
+.scratch-spares > i:first-child { transform: translate(8%, 49%) rotate(-2deg); }
+.scratch-spares > i:nth-child(2) { transform: translate(3%, 27%) rotate(2deg); }
+.scratch-spares > i:last-child { padding: 7%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
+.scratch-spares b { border-radius: 14%; background: radial-gradient(circle, var(--paper) 12%, transparent 22%) var(--ink); background-size: 1cqw 1cqw; }
+.scratch-upgrade-prop { left: 13%; top: 51%; width: 15%; aspect-ratio: 4/5; transform: rotate(-15deg); background: var(--cobalt); border: .55cqw solid var(--paper); border-radius: 1.3cqw; color: var(--paper); box-shadow: .35cqw .5cqw 0 var(--vermilion), 1.1cqw 1.4cqw 0 #2632576b; display: grid; place-items: center; }
+.scratch-upgrade-prop > i { height: 49%; width: 52%; background: currentColor; clip-path: polygon(48% 0, 100% 50%, 55% 100%, 51% 56%, 42% 48%, 45% 100%, 0 50%); }
+.scratch-ticket { left: 28.3%; top: 10.9%; width: 42%; height: 76%; background: var(--paper); border: 1.1cqw solid var(--paper); outline: .18cqw solid var(--vermilion); outline-offset: .08cqw; box-shadow: inset 0 0 0 .56cqw var(--ink), .8cqw .85cqw 0 var(--vermilion), 1.45cqw 1.62cqw 0 #26325791; }
+.scratch-ticket > i { position: absolute; width: 12%; aspect-ratio: 1; background: repeating-conic-gradient(from 0deg at top left, var(--vermilion) 0deg 8deg, transparent 9deg 14deg); clip-path: polygon(0 0, 100% 0, 0 100%); top: 3%; left: 3%; }
+.scratch-ticket > i:nth-child(2) { left: auto; right: 3%; transform: rotate(90deg); }
+.scratch-ticket > i:nth-child(3) { top: auto; bottom: 3%; transform: rotate(-90deg); }
+.scratch-ticket > i:nth-child(4) { top: auto; bottom: 3%; left: auto; right: 3%; transform: rotate(180deg); }
+.scratch-tool { z-index: 4; right: 4%; bottom: 5%; width: 23%; height: 8%; rotate: -12deg; border: .45cqw solid #f9e0ab; border-radius: 24% 44% 44% 28% / 12% 50% 50% 12%; background: var(--gold); box-shadow: 2cqw .7cqw 0 #30284f91, .5cqw .4cqw 0 var(--vermilion); }
+.scratch-tool > i { position: absolute; top: 25%; right: 8%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.scratch-tool::after, .scratch-tool::before { content: ""; position: absolute; width: 23%; height: 82%; background: #f2b087; border: .13cqw solid #f6d7ad; box-shadow: .45cqw .37cqw 0 #26325760; border-radius: 20% 80% 65% 55%; }
+.scratch-tool::after { right: -3%; bottom: -41%; rotate: 30deg; }
+.scratch-tool::before { right: 6%; top: -40%; rotate: -25deg; }
+.scratch-prize { position: absolute; z-index: 3; top: 16.4%; left: 41.4%; width: 17%; min-height: 14%; display: grid; place-items: center; color: #8b5c0c; font-family: Georgia, "Microsoft YaHei", serif; font-weight: 850; font-size: 8.4cqw; line-height: 1; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+.has-art .scratch-prize { background: radial-gradient(ellipse, var(--paper) 61%, #f6e6c6 88%); color: #94620b; }
+.has-art .scratch-prize.is-original { opacity: 0; }
+.scratch-cells { position: absolute; z-index: 3; left: 32.25%; top: 32.6%; width: 35.55%; height: 42.25%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4%; }
+.scratch-cell { min-width: 0; min-height: 0; position: relative; padding: 0; border: 0; border-radius: 10%; overflow: hidden; background: transparent; box-shadow: 0 0 0 .18cqw #2632579e; user-select: none; -webkit-user-select: none; touch-action: none; }
+.scratch-cell:focus-visible { z-index: 4; outline-color: #fff4c9; outline-offset: 2px; box-shadow: 0 0 0 .45cqw var(--cobalt); }
+.scratch-cell.is-ready:enabled { cursor: crosshair; }
+.scratch-cell.is-ready:hover:enabled { box-shadow: 0 0 0 .4cqw #fff1c3, 0 0 0 .65cqw var(--cobalt); }
+.scratch-cell.is-active { box-shadow: 0 0 0 .3cqw #fff4cc, 0 0 0 .53cqw var(--cobalt); }
+.scratch-cell.is-original:not(:focus-visible):not(:hover) { box-shadow: none; }
+.scratch-cell.is-original:not(.is-active) > * { visibility: hidden; }
+.scratch-symbol, .scratch-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scratch-symbol { display: grid; place-items: center; background: radial-gradient(circle at 50% 38%, #fff1d6, var(--paper) 61%, #e1cdaa 100%); }
+.scratch-symbol::before { content: ""; display: block; width: 51%; height: 58%; background: var(--glyph, var(--ink)); }
+.scratch-symbol[data-symbol="bell"] { --glyph: var(--vermilion); }
+.scratch-symbol[data-symbol="bell"]::before { border-radius: 48% 48% 36% 36% / 45% 45% 48% 48%; background: linear-gradient(6deg, transparent 0 15%, var(--glyph) 16% 29%, transparent 30% 35%, var(--glyph) 36%); clip-path: polygon(38% 6%, 46% 0, 54% 0, 62% 6%, 62% 13%, 73% 19%, 83% 31%, 87% 58%, 100% 74%, 98% 83%, 67% 85%, 63% 93%, 54% 100%, 43% 99%, 36% 92%, 33% 84%, 3% 81%, 0 71%, 13% 56%, 17% 33%, 28% 20%, 38% 14%); }
+.scratch-symbol[data-symbol="coin"] { --glyph: var(--gold); }
+.scratch-symbol[data-symbol="coin"]::before { border-radius: 50%; box-shadow: inset 0 0 0 .34cqw #aa6d11, inset 0 0 0 .83cqw #f9d27b; }
+.scratch-symbol[data-symbol="blank"]::before { height: 13%; width: 44%; border-radius: 5%; opacity: .63; }
+.scratch-symbol[data-symbol="bomb"]::before { clip-path: polygon(61% 1%, 72% 9%, 82% 0, 100% 6%, 93% 17%, 82% 13%, 77% 29%, 88% 39%, 96% 60%, 93% 78%, 79% 96%, 30% 100%, 10% 91%, 0 64%, 11% 39%, 34% 25%, 59% 26%); }
+.scratch-symbol[data-symbol="bomb"] { background: repeating-linear-gradient(-45deg, #f4c298 0 5%, #f9e1b4 6% 13%); }
+.scratch-value { position: absolute; bottom: 3%; right: 6%; text-shadow: 0 1px var(--paper), 0 -1px var(--paper); font-size: 1.8cqw; font-weight: 850; }
+.scratch-cover { display: block; pointer-events: none; }
+.scratch-cash { position: absolute; z-index: 5; top: 20.4%; right: 5.5%; width: 18.3%; height: 26.2%; border: .38cqw solid #e5e6cd; border-radius: 18%; background: var(--mint); box-shadow: .75cqw 1.25cqw 0 #477b72, 1.4cqw 1.9cqw 0 #263257aa; display: grid; place-items: end center; padding: 0 0 6%; font-weight: 900; font-size: 2.6cqw; }
+.scratch-cash::before { content: ""; position: absolute; width: 48%; height: 51%; top: 13%; margin: auto; border-radius: 47%; border: .55cqw solid currentColor; box-shadow: inset 0 -.65cqw currentColor, 0 .63cqw currentColor; }
+.has-art .scratch-cash { border: none; box-shadow: none; background: transparent; }
+.has-art .scratch-cash::before { display: none; }
+.has-art .scratch-cash > span { position: absolute; top: 72%; line-height: 1.15; padding: .12em .42em; background: var(--mint); border-radius: .28em; }
+.scratch-cash:hover:not(:disabled) { outline: 2px solid #f8f3dc; outline-offset: -2px; filter: brightness(1.10); }
+.scratch-cash:disabled > span { filter: saturate(.3); }
+
+.scratch-overlay { position: absolute; z-index: 6; inset: 0; padding: 9px; display: grid; place-items: center; background: #22284285; }
+.scratch-dialog { width: min(75%, 530px); max-height: 100%; overflow: auto; padding: clamp(9px, 2.2cqw, 24px); border: 1px solid var(--ink); border-radius: 9px; background: var(--paper); box-shadow: .6cqw .6cqw 0 var(--vermilion), .9cqw .9cqw 0 var(--ink); }
+.scratch-dialog h2 { margin: 0 0 .24em; font-size: clamp(15px, 3cqw, 28px); }
+.scratch-dialog p { margin: 0 0 8px; font-size: clamp(11px, 1.65cqw, 15px); }
+.scratch-overlay-actions { display: grid; gap: 5px; }
+.scratch-dialog button { display: grid; gap: 2px; text-align: left; background: #fff5d9; }
+.scratch-dialog button:hover { background: var(--mint); }
+.scratch-dialog button small { font-size: 11px; font-weight: 500; }
+.scratch-footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px 10px; align-items: start; margin-top: 8px; }
+.scratch-ticket-progress, .scratch-upgrades { display: flex; flex-wrap: wrap; gap: 4px; }
+.scratch-risk, .scratch-pending, .scratch-upgrades > span { font-size: 11px; padding: 3px 7px; border-radius: 5px; background: var(--paper); border: 1px solid #dccdb2; white-space: nowrap; }
+.scratch-risk[data-risk="high"] { color: #8f1c14; border-color: #d5a399; background: #f6dfd4; }
+.scratch-risk[data-risk="low"] { color: #284b40; border-color: #a2bdb1; background: #e3eee2; }
+.scratch-pending { font-weight: 800; color: #775019; }
+.scratch-instructions { min-width: 0; }
+.scratch-instructions p { margin: 0; font-size: clamp(11px, 1.6vw, 14px); line-height: 1.5; }
+.scratch-instructions #scratch-message { font-weight: 750; }
+.scratch-instructions #scratch-hint { font-size: clamp(10px, 1.25vw, 12px); color: #515569; }
+.scratch-upgrades { grid-column: 2 / -1; }
+.scratch-next { grid-column: 3; grid-row: 1; background: var(--mint); }
+@media (max-width: 560px) {
+  .scratch-app { padding-inline: 6px; }
+  .scratch-header { display: grid; grid-template-columns: 1fr auto; }
+  .scratch-brand { grid-column: 1; }
+  .scratch-restart { grid-column: 2; grid-row: 1; padding: 5px 8px; }
+  .scratch-scoreboard { grid-column: 1 / -1; margin-left: 0; justify-content: flex-start; }
+  .scratch-scoreboard > div { padding: 2px 6px; }
+  .scratch-footer { grid-template-columns: 1fr auto; }
+  .scratch-ticket-progress, .scratch-instructions { grid-column: 1 / -1; }
+  .scratch-next { grid-column: 2; }
+  .scratch-upgrades { grid-column: 1 / -1; }
+  .scratch-cell:focus-visible { outline-width: 2px; }
+}

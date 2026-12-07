@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>足球试玩 · AI 游戏工作台</title>
+  <link rel="stylesheet" href="/football.css">
+  <script type="module" src="/football.js"></script>
+</head>
+<body>
+  <main class="match-shell" aria-label="3D 足球试玩">
+    <header class="match-header">
+      <div class="match-heading">
+        <p id="match-label" class="match-label">3D 足球试玩</p>
+        <h1 id="match-title">正在加载赛场</h1>
+      </div>
+      <button id="match-restart" class="match-button match-restart" type="button" disabled>重新开始</button>
+    </header>
+
+    <section class="match-pitch" aria-label="比赛画面">
+      <canvas id="match-canvas" tabindex="0" aria-label="三维足球赛场" aria-describedby="match-guide" hidden></canvas>
+      <div id="match-scoreboard" class="match-scoreboard" aria-label="记分牌" hidden>
+        <span id="match-home-name" class="team-name home-team"></span>
+        <strong id="match-score">0 : 0</strong>
+        <span id="match-away-name" class="team-name away-team"></span>
+        <time id="match-clock"></time>
+      </div>
+      <div id="match-cinematic" class="match-cinematic" hidden>
+        <strong id="match-special-name"></strong>
+        <span id="match-cinematic-label">禁区外弧线射门</span>
+      </div>
+      <div id="match-arcade-hud" class="match-arcade-hud" aria-label="街机操作提示" hidden>
+        <span id="match-tackle-status"></span>
+        <span id="match-pass-status"></span>
+        <span id="match-special-status"></span>
+      </div>
+      <div id="match-overlay" class="match-overlay">
+        <div class="match-overlay-card">
+          <h2 id="match-overlay-title">正在加载赛场</h2>
+          <p id="match-overlay-text">正在准备球队和球场…</p>
+          <button id="match-start" class="match-button match-start" type="button" hidden>开始比赛</button>
+        </div>
+      </div>
+      <div id="match-touch" class="match-touch" aria-label="触屏控制" hidden>
+        <div class="match-dpad">
+          <button class="up" data-move="up" type="button" aria-label="向前移动">↑</button>
+          <button class="left" data-move="left" type="button" aria-label="向左移动">←</button>
+          <button class="down" data-move="down" type="button" aria-label="向后移动">↓</button>
+          <button class="right" data-move="right" type="button" aria-label="向右移动">→</button>
+        </div>
+        <div class="match-actions">
+          <button data-action="sprint" type="button" aria-label="按住冲刺">冲刺</button>
+          <button data-action="pass" type="button">传球</button>
+          <button data-action="shot" type="button">射门</button>
+          <button class="curl-button" data-action="curve" type="button">弧线</button>
+          <button class="tackle-button" data-action="tackle" type="button" hidden>抢断</button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="match-footer" class="match-footer" hidden>
+      <p id="match-status" role="status"></p>
+      <p id="match-guide"></p>
+    </footer>
+  </main>
+</body>
+</html>

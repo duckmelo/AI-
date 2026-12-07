@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刮刮乐试玩</title>
+  <link rel="stylesheet" href="/scratch.css">
+  <script type="module" src="/scratch.js"></script>
+</head>
+<body>
+  <main id="scratch-app" class="scratch-app">
+    <header class="scratch-header">
+      <div class="scratch-brand">
+        <p id="scratch-version" class="scratch-version" hidden></p>
+        <h1 id="scratch-title">刮刮乐</h1>
+      </div>
+      <div class="scratch-scoreboard" aria-label="关卡进度">
+        <div><span>阶段</span><strong id="scratch-stage">—</strong></div>
+        <div><span>本阶段金币</span><strong id="scratch-coins">—</strong></div>
+        <div><span>余票</span><strong id="scratch-tickets">—</strong></div>
+      </div>
+      <button id="scratch-restart" class="scratch-restart" type="button" disabled>重新开始</button>
+    </header>
+
+    <section id="scratch-scene" class="scratch-scene" aria-label="印刷台与刮刮乐票面">
+      <img id="scratch-art" class="scratch-art" alt="" decoding="async" hidden>
+      <div class="scratch-table-seam" aria-hidden="true"></div>
+      <div class="scratch-prop scratch-spares" aria-hidden="true"><i></i><i></i><i><b></b><b></b><b></b></i></div>
+      <div class="scratch-prop scratch-upgrade-prop" aria-hidden="true"><i></i></div>
+      <div class="scratch-prop scratch-ticket" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="scratch-prop scratch-tool" aria-hidden="true"><i></i></div>
+      <div id="scratch-prize" class="scratch-prize" aria-label="待领奖金">+0</div>
+      <div id="scratch-cells" class="scratch-cells" role="group" aria-label="票面六格"></div>
+      <img id="scratch-art-foreground" class="scratch-art scratch-art-foreground" alt="" decoding="async" hidden>
+      <button id="scratch-cash" class="scratch-cash" type="button" disabled><span>兑奖</span></button>
+      <div id="scratch-overlay" class="scratch-overlay" hidden>
+        <section id="scratch-dialog" class="scratch-dialog" aria-labelledby="scratch-overlay-title">
+          <h2 id="scratch-overlay-title"></h2>
+          <p id="scratch-overlay-body"></p>
+          <div id="scratch-overlay-actions" class="scratch-overlay-actions"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="scratch-footer">
+      <div class="scratch-ticket-progress">
+        <strong id="scratch-risk" class="scratch-risk">正在读票</strong>
+        <span id="scratch-pending" class="scratch-pending" hidden></span>
+      </div>
+      <div class="scratch-instructions">
+        <p id="scratch-message" role="status">正在加载印刷台……</p>
+        <p id="scratch-hint">按住并拖动擦开涂层。松手暂停。键盘可聚焦格子，再按空格分段刮开。</p>
+      </div>
+      <div id="scratch-upgrades" class="scratch-upgrades" aria-label="本局升级" hidden></div>
+      <button id="scratch-next" class="scratch-next" type="button" hidden>下一张票</button>
+    </footer>
+  </main>
+</body>
+</html>
